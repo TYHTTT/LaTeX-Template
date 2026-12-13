@@ -9,3 +9,11 @@ ReloadModifiedDocuments = true
 
 # 反向搜索：双击 PDF 跳转到 VS Code 对应源码行
 InverseSearchCmdLine = "D:\Microsoft VS Code\bin\code.cmd" -r -g "%f:%l"
+
+# 上面使用 code.cmd 来进行 SumatraPDF 反向搜索 VS Code 中的 LaTeX 代码会有闪黑框的问题，可以这样解决(注意修改路径)：
+# 在 D:\SumatraPDF\ 目录下新建 vscode-inverse.vbs，写入以下内容：
+Set WshShell = CreateObject("WScript.Shell")
+WshShell.Run """D:\Microsoft VS Code\bin\code.cmd"" -r -g """ & WScript.Arguments(0) & """", 0, False
+
+# 打开 SumatraPDF -> 设置 -> 选项 -> 设置反向搜索命令行，填入：
+wscript.exe "D:\SumatraPDF\vscode-inverse.vbs" "%f:%l"
